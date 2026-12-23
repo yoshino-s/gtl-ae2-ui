@@ -1,0 +1,22 @@
+# Local Gradle state and generated artifacts
+.gradle/
+build/
+out/
+run/
+dist/
+backups/
+libs/
+*.jar
+!neoforge-1.21.1/gradle/wrapper/gradle-wrapper.jar
+
+# Unreleased Forge scaffold
+/forge-1.20.1/
+
+# Local editor files and credentials
+.idea/
+.vscode/
+*.iml
+.DS_Store
+*.log
+.env
+.env.*

@@ -1,0 +1,72 @@
+plugins {
+    id 'java'
+    id 'dev.architectury.loom' version "${architectury_loom_version}"
+}
+
+group = project.maven_group
+version = "${project.mod_version}-1.21.1-neoforge"
+
+base {
+    archivesName = project.archives_base_name
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    maven { url = 'https://maven-central.storage-download.googleapis.com/maven2' }
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://maven.architectury.dev/' }
+    maven { url = 'https://maven.creeperhost.net/' }
+    maven { url = 'https://maven.minecraftforge.net/' }
+    maven { url = 'https://maven.neoforged.net/releases/' }
+}
+
+loom {
+    silentMojangMappingsLicense()
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs += [file('../common/src/main/java')]
+        }
+        resources {
+            srcDirs += [file('../common/src/main/resources')]
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    neoForge "net.neoforged:neoforge:${project.neoforge_version}"
+
+    compileOnly files('libs/appliedenergistics2-19.2.20.jar')
+    compileOnly files('libs/gtceu-1.21.1-7.0.2.jar')
+    compileOnly files('libs/ldlib-neoforge-1.21.1-1.0.35.a.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    inputs.property 'version', project.mod_version
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand version: project.mod_version
+    }
+}
+
+jar {
+    manifest {
+        attributes(
+            'MixinConfigs': 'gtl_ae2_ui.mixins.json'
+        )
+    }
+}

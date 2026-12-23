@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.gtlae2ui.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CircuitFancyConfiguratorAccessor",
+    "ToggleButtonAccessor",
+    "CombinedDirectionalFancyConfiguratorMixin",
+    "CombinedDirectionalConfiguratorMixin",
+    "FancyMachineUIWidgetMixin",
+    "VerticalTabsWidgetMixin",
+    "ConfiguratorPanelMixin",
+    "ConfiguratorPanelTabMixin"
+  ],
+  "client": [
+    "client.TitleBarWidgetAccessor",
+    "client.ResourceTextureClientMixin",
+    "client.ResourceBorderTextureClientMixin",
+    "client.FancyMachineUIWidgetClientMixin",
+    "client.VerticalTabsWidgetClientMixin",
+    "client.ConfiguratorPanelClientMixin",
+    "client.ConfiguratorPanelTabClientMixin",
+    "client.TankWidgetClientMixin",
+    "client.GtTankWidgetClientMixin",
+    "client.ProgressWidgetClientMixin",
+    "client.SlotWidgetClientMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

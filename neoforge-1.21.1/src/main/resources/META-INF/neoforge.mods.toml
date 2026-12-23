@@ -1,0 +1,64 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mixins]]
+config = "gtl_ae2_ui.mixins.json"
+
+[[mods]]
+modId = "gtl_ae2_ui"
+version = "${version}"
+displayName = "GTL AE2 UI"
+authors = "GTL AE2 UI Team"
+description = '''
+Full Applied Energistics 2 visual and layout overhaul for GregTech Leisure (GTL) & GTCEu Modern machine UIs, sidebars, and configuration sub-screens.
+'''
+
+[[dependencies.gtl_ae2_ui]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.gtl_ae2_ui]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.gtl_ae2_ui]]
+modId = "gtceu"
+type = "required"
+versionRange = "[7.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.gtl_ae2_ui]]
+modId = "ldlib"
+type = "required"
+versionRange = "[1.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.gtl_ae2_ui]]
+modId = "ae2"
+type = "required"
+versionRange = "[19.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.gtl_ae2_ui]]
+modId = "gtlcore"
+type = "optional"
+versionRange = "[1.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.gtl_ae2_ui]]
+modId = "gtmthings"
+type = "optional"
+versionRange = "[1.0,)"
+ordering = "AFTER"
+side = "BOTH"
