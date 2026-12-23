@@ -41,6 +41,10 @@ cd gtl-ae2-ui
 
 构建结果和 `SHA256SUMS.txt` 位于 `dist/`。在该目录执行 `sha256sum -c SHA256SUMS.txt` 可以校验文件。
 
+## 发布版本
+
+维护者更新 `neoforge-1.21.1/gradle.properties` 的 `mod_version` 并提交后，推送与版本一致的 `vX.Y.Z` 标签。GitHub Actions 会检查版本、构建模组并将 JAR 和 SHA-256 校验文件上传到 GitHub Releases。
+
 ## 反馈
 
 遇到切页卡顿或显示异常时，请附上机器名称、切换顺序、模组版本、单人或多人环境，以及 `latest.log` 中对应时段的错误。提交日志前请移除个人路径、用户名和服务器地址。

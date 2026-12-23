@@ -17,7 +17,7 @@ fetch_dependency() {
     if [[ ! -f "$file" ]]; then
         local temp
         temp="$(mktemp "$file.XXXXXX")"
-        if ! curl --fail --silent --show-error --location --retry 3 "$url" -o "$temp" ||
+        if ! curl --fail --silent --show-error --location --retry 3 --retry-all-errors --connect-timeout 20 "$url" -o "$temp" ||
            ! printf '%s  %s\n' "$expected" "$temp" | "${digest[@]}" -c -; then
             rm -- "$temp"
             return 1
